@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Petualangan Siklus Hujan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{
+  --bg1:#fff8df;--bg2:#e8fbff;--bg3:#f4ecff;--ink:#1b354b;--leaf:#15803d;--leafs:#dcfce7;
+  --gold:#f59e0b;--sun:#ffd13b;--white:#fff;--warn:#fff1d6;--bad:#b91c1c;--fs:18px;
+  --head:Fredoka,"Trebuchet MS",sans-serif;--body:Nunito,Verdana,sans-serif;color-scheme:light;
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:linear-gradient(155deg,var(--bg1) 0%,var(--bg2) 52%,var(--bg3) 100%) fixed;color:var(--ink);font:600 1rem/1.55 var(--body);min-height:100vh}
+[hidden]{display:none!important}
+img{max-width:100%}
+.wrap{max-width:760px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-right,0px)) 36px max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--head);line-height:1.2;margin:.2em 0 .45em;text-wrap:balance}
+h1{font-size:2.05rem;background:linear-gradient(90deg,#ea580c,#eab308,#16a34a,#0284c7,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:1.45rem;color:#0f3d5e}
+h3{font-size:1.15rem;color:#1e3a5f}
+p{margin:.45em 0}
+input[type=text]{font:700 1rem var(--body);color:var(--ink);background:#fffdf5;border:2.5px solid var(--gold);border-radius:14px;padding:10px 14px;min-height:48px;width:100%}
+input[type=text]:focus{outline:4px solid var(--sun);outline-offset:2px}
+button{font:800 1rem var(--body);min-height:52px;padding:10px 16px;border-radius:16px;border:2.5px solid #38bdf8;background:var(--white);color:var(--ink);cursor:pointer;box-shadow:0 4px 0 rgba(27,53,75,.16);transition:transform .12s,background-color .2s,border-color .2s}
+button:hover:not(:disabled){background:#fffdf2}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 rgba(27,53,75,.16)}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+button:disabled{opacity:.55;cursor:default;box-shadow:none}
+.pri{background:linear-gradient(180deg,#fb923c,#f97316);border-color:#ea580c;color:#fff}
+.go{background:linear-gradient(180deg,#22c55e,#16a34a);border-color:#15803d;color:#fff}
+.pur{background:linear-gradient(180deg,#a78bfa,#7c3aed);border-color:#6d28d9;color:#fff}
+.warnbtn{background:#fff5eb;border-color:var(--bad);color:var(--bad)}
+.bar{display:flex;gap:8px;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);padding:8px 10px;border-radius:0 0 18px 18px;border-bottom:4px solid transparent;border-image:linear-gradient(90deg,#f97316,#facc15,#22c55e,#0ea5e9,#8b5cf6) 1;box-shadow:0 4px 12px rgba(27,53,75,.08)}
+.bar span{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font:700 .92rem/1.15 var(--head);color:#0f3d5e}
+.bar img{height:42px;width:auto;background:#fff;border-radius:10px;padding:2px;border:1.5px solid #bbf7d0}
+.bar button{min-height:48px;min-width:48px;padding:6px 10px;font-size:.82rem;border-color:#a5b4fc}
+.bar .off{visibility:hidden}
+.card{background:var(--white);border-radius:22px;padding:16px 18px;margin:12px 0;border:2.5px solid #fde68a;box-shadow:0 6px 0 rgba(245,158,11,.15)}
+.card.soft{background:linear-gradient(135deg,#fffbeb,#f0fdf4);border-color:#86efac;box-shadow:0 6px 0 rgba(22,163,74,.14)}
+.card.st-evap{background:linear-gradient(180deg,#fffbeb,#fff);border-color:#fbbf24}
+.card.st-kond{background:linear-gradient(180deg,#f5f3ff,#fff);border-color:#c4b5fd}
+.card.st-pres{background:linear-gradient(180deg,#ecfeff,#fff);border-color:#67e8f9}
+.card.st-kembali{background:linear-gradient(180deg,#f0fdf4,#fff);border-color:#86efac}
+.fade{animation:fadeIn .25s ease-out}@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.row{display:flex;flex-wrap:wrap;gap:10px}.row>*{flex:1 1 140px;min-width:0}
+.col{display:grid;gap:10px}
+.opt{text-align:left;width:100%;border-color:#cbd5e1}
+.opt:hover:not(:disabled){border-color:#f59e0b;background:#fffbeb}
+.opt.ok{background:var(--leafs);border-color:#16a34a;color:#14532d}
+.opt.no{background:var(--warn);border-color:#ea580c;color:#7c2d12}
+.opt:disabled.ok,.opt:disabled.no{opacity:1}
+.fb{border-radius:16px;padding:12px 14px;margin-top:12px;background:#dcfce7;border:2.5px solid #22c55e;color:#14532d}
+.fb.try{background:#fff3cd;border-color:#f59e0b;color:#78350f}
+.fb:empty{display:none}
+.oki{display:flex;gap:12px;align-items:center;margin:10px 0}.oki svg{width:76px;flex:none}
+.bubble{background:#fff;border:2.5px solid #f59e0b;border-radius:18px;padding:11px 14px;min-width:0;flex:1;box-shadow:0 4px 0 rgba(245,158,11,.16)}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.menu button{min-width:0;padding:12px 8px;overflow-wrap:anywhere;hyphens:auto;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:700 1.02rem/1.2 var(--head);border-radius:24px;border-width:3px}
+.menu svg{width:54px;height:54px}.menu small{font:800 .74rem var(--body);min-height:1em}
+.menu button[data-k="materi"]{background:linear-gradient(160deg,#fffbeb,#fef3c7);border-color:#f59e0b;color:#92400e;box-shadow:0 5px 0 rgba(245,158,11,.25)}
+.menu button[data-k="tujuan"]{background:linear-gradient(160deg,#ecfdf5,#d1fae5);border-color:#10b981;color:#065f46;box-shadow:0 5px 0 rgba(16,185,129,.25)}
+.menu button[data-k="game"]{background:linear-gradient(160deg,#fff1f2,#ffe4e6);border-color:#f43f5e;color:#9f1239;box-shadow:0 5px 0 rgba(244,63,94,.25)}
+.menu button[data-k="kuis"]{background:linear-gradient(160deg,#f5f3ff,#ede9fe);border-color:#8b5cf6;color:#5b21b6;box-shadow:0 5px 0 rgba(139,92,246,.25)}
+.menu button[data-k="profil"]{background:linear-gradient(160deg,#ecfeff,#cffafe);border-color:#06b6d4;color:#155e75;box-shadow:0 5px 0 rgba(6,182,212,.25)}
+.menu button[data-k="atur"]{background:linear-gradient(160deg,#eef2ff,#e0e7ff);border-color:#6366f1;color:#3730a3;box-shadow:0 5px 0 rgba(99,102,241,.25)}
+@media(min-width:620px){.menu{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.prog{height:16px;background:#fff;border-radius:99px;overflow:hidden;border:2.5px solid #f59e0b}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#f97316,#facc15,#22c55e,#0ea5e9);transition:width .4s ease}
+.plabel{font-size:.84rem;font-weight:800;display:flex;justify-content:space-between;gap:8px;margin:6px 0 4px;color:#0f3d5e}
+.nav{display:flex;gap:10px;margin-top:16px}.nav button{flex:1;min-width:0}
+.cover .logo{width:132px;margin-bottom:4px}.cover h1{font-size:1.95rem;margin:.18em 0}.cover p{margin:.1em 0 .45em}.cover .scene{max-height:clamp(185px,34vh,275px);margin:8px auto}
+.campus-pill{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,#dcfce7,#fef9c3);padding:6px 16px;border-radius:999px;border:2px solid #22c55e;font:800 .8rem var(--body);color:#14532d;margin:4px 0 6px}
+.scene{width:100%;display:block;border-radius:20px;background:#9edbff;border:3px solid #fbbf24;box-shadow:0 6px 0 rgba(245,158,11,.2);scroll-margin-top:calc(76px + env(safe-area-inset-top,0px))}
+.scene text{font:800 12px var(--body);fill:#0b3a5c;paint-order:stroke;stroke:#fff;stroke-width:3.8px;stroke-linejoin:round}
+.skybg{fill:#a8e2ff;transition:fill 1.2s ease}.s-dark .skybg{fill:#8fb5d1}
+.lay{opacity:0;transition:opacity .7s ease;pointer-events:none}
+.s-sun .l-sun,.s-evap .l-evap,.s-cloud .l-cloud,.s-rain .l-rain,.s-soak .l-soak,.s-flow .l-flow,.s-wind .l-wind{opacity:1}
+.cl,.scene text.l-cloud{transition:transform 1.8s ease,opacity .7s ease}.s-wind .cl,.scene.s-wind text.l-cloud{transform:translateX(102px)}
+.s-dark .cl ellipse,.s-dark .cl circle{fill:#9fb0c2;transition:fill 1s ease}.cl ellipse,.cl circle{transition:fill 1s ease}
+.sunrot{transform-origin:42px 42px;animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.up{animation:up 2.5s linear infinite}@keyframes up{from{transform:translateY(14px);opacity:.15}50%{opacity:1}to{transform:translateY(-22px);opacity:0}}
+.dn{animation:dn 1.05s linear infinite}@keyframes dn{from{transform:translateY(-12px);opacity:.95}to{transform:translateY(18px);opacity:.35}}
+.soakdn{animation:soakdn 2.2s ease-in-out infinite}@keyframes soakdn{from{transform:translateY(-4px);opacity:.2}60%{opacity:1}to{transform:translateY(14px);opacity:.3}}
+.fl{stroke-dasharray:8 8;animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-16}}
+.wsh{stroke-dasharray:14 10;animation:wsh 1.4s linear infinite}@keyframes wsh{to{stroke-dashoffset:-24}}
+.hot{cursor:pointer}.hot:hover{filter:brightness(1.06)}.float{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+.calm .up,.calm .dn,.calm .soakdn,.calm .fl,.calm .wsh,.calm .float,.calm .sunrot,.calm .fade{animation:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.slots{display:grid;gap:8px;padding:0;margin:0;list-style:none}.slots button{width:100%;text-align:left;border-style:dashed;border-color:#f59e0b}.slots button.full{border-style:solid;background:#fffbeb}
+.cycle-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.cycle-pill{text-align:center;font-size:.76rem;font-weight:800;padding:7px 4px;border-radius:12px;background:#fff;border:2px solid #cbd5e1;color:var(--ink)}
+.cycle-pill[data-p="0"].on{background:#fef08a;border-color:#f59e0b;color:#78350f;transform:scale(1.04)}
+.cycle-pill[data-p="1"].on{background:#ddd6fe;border-color:#7c3aed;color:#4c1d95;transform:scale(1.04)}
+.cycle-pill[data-p="2"].on{background:#bae6fd;border-color:#0284c7;color:#0c4a6e;transform:scale(1.04)}
+.cycle-pill[data-p="3"].on{background:#bbf7d0;border-color:#16a34a;color:#14532d;transform:scale(1.04)}
+.meter{height:16px;background:#eef5fa;border-radius:99px;overflow:hidden;border:2px solid #cbd5e1;margin:4px 0 10px}
+.meter i{display:block;height:100%;transition:width .5s ease}.meter .m-soak{background:linear-gradient(90deg,#16a34a,#4ade80)}.meter .m-run{background:linear-gradient(90deg,#f59e0b,#ef4444)}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:800;background:#fef3c7;border:2px solid #f59e0b;color:#92400e}
+.rain-pill{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 14px;border-radius:999px;font-size:.78rem;font-weight:800;background:linear-gradient(90deg,#cffafe,#e0f2fe);border:2px solid #06b6d4;color:#155e75}
+.center{text-align:center}
+.logo{width:170px;background:#fff;border-radius:20px;padding:8px 10px;border:2.5px solid #4ade80;box-shadow:0 5px 0 rgba(22,163,74,.18)}
+.score{font:700 3.6rem var(--head);background:linear-gradient(90deg,#f97316,#eab308,#16a34a);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+dl{display:grid;gap:10px;margin:0}dt{font-size:.82rem;color:#7c3aed;font-weight:800}dd{margin:0;font-weight:800}
+label.set{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #fef3c7}
+label.set:last-child{border-bottom:none}
+li{margin:.35em 0}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti i{position:absolute;top:-18px;width:11px;height:14px;border-radius:3px;animation:fall 2.1s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(520deg);opacity:0}}
+.calm .confetti{display:none}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="bar" id="bar"></div>
+  <main id="main"></main>
+</div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script>
+"use strict";
+
+function makeLogoUri(){
+  const G="#0b823f";
+  const star=(cx,cy,R)=>{
+    const r=R*.41,pts=[];
+    for(let i=0;i<10;i++){const a=(-90+i*36)*Math.PI/180,rad=i%2?r:R;pts.push((cx+rad*Math.cos(a)).toFixed(1)+","+(cy+rad*Math.sin(a)).toFixed(1))}
+    return `<polygon points="${pts.join(" ")}" fill="${G}"/>`;
+  };
+  const stars=[[120,18,11],[90,26,7.2],[66,44,7.2],[51,69,7.2],[49,97,7.2],[150,26,7.2],[174,44,7.2],[189,69,7.2],[191,97,7.2]].map(s=>star(...s)).join("");
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 228"><rect width="240" height="228" rx="18" fill="#ffffff"/>${stars}<g fill="none" stroke="${G}" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"><path d="M98 71 C102 52 110 40 120 34 C130 40 138 52 142 71"/><path d="M82 114 V71 H118"/><path d="M158 114 V71 H122"/><path d="M58 88 V118 C58 146 80 163 111 163"/><path d="M58 88 C84 91 102 106 105 132 V163"/><path d="M182 88 V118 C182 146 160 163 129 163"/><path d="M182 88 C156 91 138 106 135 132 V163"/><path d="M105 163 V120 C105 97 112 83 120 74 C128 83 135 97 135 120 V163"/><path d="M120 163 V103"/><path d="M81 166 H159" stroke-width="7"/></g><text x="120" y="191" text-anchor="middle" font-family="Nunito,Arial,sans-serif" font-weight="900" font-size="19.5" fill="${G}" letter-spacing="0.7">UNIVERSITAS</text><text x="120" y="214" text-anchor="middle" font-family="Nunito,Arial,sans-serif" font-weight="900" font-size="18" fill="${G}" letter-spacing="0.3">KH. ABDUL CHALIM</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+const LOGO=makeLogoUri();
+
+const REFS=[
+  "Tirto: tahapan siklus air",
+  "CNN Indonesia: siklus hidrologi",
+  "Twinkl: siklus air",
+  "Aku Pintar: siklus air",
+  "Buku IPAS Kelas IV"
+];
+const refCard=`<div class="card st-pres"><h3>📚 Sumber Referensi</h3><ul>${REFS.map(r=>`<li>${r}</li>`).join("")}</ul></div>`;
+
+const $=s=>document.querySelector(s), main=$("#main");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const set={music:true,sfx:true,rain:true,auto:false,rate:0.9,size:18,calm:false,name:""};
+try{Object.assign(set,JSON.parse(localStorage.getItem("hujan-set-v3")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("hujan-set-v3",JSON.stringify(set))}catch(e){}};
+
+const done={materi:new Set(),game1:false,game2:false,game3:false,quiz:null};
+try{
+  const p=JSON.parse(localStorage.getItem("hujan-prog-v3")||"{}");
+  if(Array.isArray(p.materi))done.materi=new Set(p.materi);
+  if(p.game1)done.game1=true;if(p.game2)done.game2=true;if(p.game3)done.game3=true;
+  if(typeof p.quiz==="number")done.quiz=p.quiz;
+}catch(e){}
+const saveProg=()=>{try{localStorage.setItem("hujan-prog-v3",JSON.stringify({materi:[...done.materi],game1:done.game1,game2:done.game2,game3:done.game3,quiz:done.quiz}))}catch(e){}};
+
+/* ---------- audio: backsound ceria & santai, efek hujan, efek jawaban ---------- */
+let ac,musicT,note=0,speaking=false,speakId=0,voices=[];
+let rainNode=null,rainGain=null,rainDropT=null,rainOn=false,audioUnlocked=false;
+
+function ctx(){
+  const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+  if(!ac)ac=new C();if(ac.state==="suspended")ac.resume().catch(()=>{});return ac;
+}
+function unlockAudio(){
+  if(!ctx())return;
+  if(!audioUnlocked){audioUnlocked=true;if(set.music)music();syncRain()}
+}
+["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,unlockAudio,{passive:true}));
+
+function tone(f,d,v,delay=0,type="sine"){
+  const a=ctx();if(!a)return;
+  const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+delay;
+  o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+  o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+0.03);
+}
+
+function sfx(ok){
+  if(!set.sfx)return;
+  if(ok==="win"){[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,.28,.11,i*.085,"triangle"));tone(1046.5,.45,.06,.28,"sine");return}
+  if(ok){tone(587.33,.13,.1,0,"triangle");tone(783.99,.15,.11,.08,"triangle");tone(1046.5,.28,.1,.16,"sine")}
+  else{tone(311.13,.18,.08,0,"sine");tone(261.63,.24,.08,.11,"sine")}
+}
+
+function music(){
+  clearInterval(musicT);if(!set.music||!ctx())return;
+  const mel=[523.25,0,659.25,587.33,523.25,0,392,440,523.25,659.25,783.99,0,659.25,587.33,523.25,0,698.46,0,659.25,587.33,523.25,440,392,0,440,523.25,587.33,659.25,523.25,0,523.25,0];
+  const chords=[[261.63,329.63,392],[261.63,329.63,392],[196,293.66,392],[261.63,329.63,392],[174.61,261.63,349.23],[261.63,329.63,392],[196,293.66,392],[261.63,329.63,392]];
+  musicT=setInterval(()=>{
+    if(!speaking&&!document.hidden&&set.music){
+      const idx=note++,f=mel[idx%mel.length];
+      if(f>0){tone(f,.36,.03,0,"triangle");tone(f*2,.22,.008,0,"sine")}
+      if(idx%4===0)chords[(idx/4)%chords.length].forEach(cf=>tone(cf,1.1,.011,0,"sine"));
+    }
+  },310);
+}
+
+function duckRain(){
+  if(!rainGain||!ac)return;
+  try{rainGain.gain.cancelScheduledValues(ac.currentTime);rainGain.gain.linearRampToValueAtTime(speaking?0.035:0.12,ac.currentTime+0.15)}catch(e){}
+}
+function startRain(){
+  if(!set.rain||rainOn||!audioUnlocked)return;
+  const a=ctx();if(!a)return;
+  rainOn=true;
+  const len=a.sampleRate*2,buf=a.createBuffer(1,len,a.sampleRate),data=buf.getChannelData(0);
+  let last=0;for(let i=0;i<len;i++){last=(last+0.04*(Math.random()*2-1))/1.04;data[i]=last*2.2}
+  const src=a.createBufferSource();src.buffer=buf;src.loop=true;
+  const bp=a.createBiquadFilter();bp.type="bandpass";bp.frequency.value=1050;bp.Q.value=.7;
+  const lp=a.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2600;
+  const g=a.createGain();g.gain.setValueAtTime(0.0001,a.currentTime);g.gain.linearRampToValueAtTime(speaking?0.035:0.12,a.currentTime+.45);
+  src.connect(bp);bp.connect(lp);lp.connect(g);g.connect(a.destination);src.start();
+  rainNode=src;rainGain=g;
+  clearInterval(rainDropT);
+  rainDropT=setInterval(()=>{if(rainOn&&set.rain&&!document.hidden&&!speaking&&Math.random()<.65)tone(900+Math.random()*950,.09,.015,0,"sine")},420);
+}
+function stopRain(){
+  clearInterval(rainDropT);rainDropT=null;if(!rainOn)return;rainOn=false;
+  const s=rainNode,g=rainGain,a=ac;rainNode=null;rainGain=null;
+  if(s&&g&&a){try{g.gain.cancelScheduledValues(a.currentTime);g.gain.linearRampToValueAtTime(0.0001,a.currentTime+.25);setTimeout(()=>{try{s.stop();s.disconnect()}catch(e){}},280)}catch(e){try{s.stop()}catch(err){}}}
+}
+function syncRain(){
+  const sc=$("#scene");
+  const want=Boolean(set.rain&&audioUnlocked&&!document.hidden&&page!=="cover"&&sc&&sc.classList.contains("s-rain"));
+  if(want)startRain();else stopRain();
+  const rp=$("#rain-pill");
+  if(rp)rp.hidden=!(set.rain&&page!=="cover"&&sc&&sc.classList.contains("s-rain"));
+}
+
+const canTTS="speechSynthesis"in window&&"SpeechSynthesisUtterance"in window;
+function loadVoices(){if(canTTS)try{voices=speechSynthesis.getVoices()}catch(e){}}
+if(canTTS){loadVoices();if("onvoiceschanged"in speechSynthesis)speechSynthesis.onvoiceschanged=loadVoices}
+function stopSpeak(){speakId++;speaking=false;if(canTTS)try{speechSynthesis.cancel()}catch(e){}duckRain();syncSpeak()}
+function speak(text){
+  stopSpeak();if(!canTTS){note_("Suara narasi tidak tersedia di perangkat ini.");return}
+  try{
+    const id=speakId,u=new SpeechSynthesisUtterance(text);u.lang="id-ID";u.rate=set.rate;loadVoices();
+    const v=voices.find(v=>/^id|^in[-_]/i.test(v.lang));if(v)u.voice=v;
+    u.onend=()=>{if(id===speakId){speaking=false;duckRain();syncSpeak()}};
+    u.onerror=()=>{if(id===speakId){speaking=false;duckRain();syncSpeak();note_("Narasi tidak dapat diputar. Teks tetap bisa dibaca.")}};
+    speaking=true;duckRain();speechSynthesis.speak(u);syncSpeak();
+  }catch(e){speaking=false;duckRain();syncSpeak()}
+}
+function note_(t){const n=$("#audionote");if(n){n.textContent=t;n.className="fb try"}}
+function syncSpeak(){const b=$("#say");if(b){b.textContent=speaking?"⏹ Berhenti":"🔊 Dengarkan";b.setAttribute("aria-pressed",speaking)}}
+
+function burstConfetti(){
+  if(set.calm)return;const box=$("#confetti");if(!box)return;box.innerHTML="";
+  const colors=["#f97316","#facc15","#22c55e","#0ea5e9","#ec4899","#8b5cf6"];
+  for(let i=0;i<26;i++){const p=document.createElement("i");p.style.left=(Math.random()*96+2)+"%";p.style.background=colors[i%colors.length];p.style.animationDelay=(Math.random()*.45)+"s";p.style.animationDuration=(1.5+Math.random()*.9)+"s";box.appendChild(p)}
+  setTimeout(()=>{box.innerHTML=""},2800);
+}
+
+/* ---------- gambar & maskot ---------- */
+function okiSvg(mood="happy"){
+  const eyes=mood==="cheer"?`<path d="M32 76q6-7 12 0M58 76q6-7 12 0" fill="none" stroke="#0b3a5c" stroke-width="4" stroke-linecap="round"/>`:mood==="think"?`<circle cx="38" cy="76" r="7" fill="#fff"/><circle cx="64" cy="76" r="7" fill="#fff"/><circle cx="40" cy="73" r="4" fill="#0b3a5c"/><circle cx="66" cy="73" r="4" fill="#0b3a5c"/>`:`<circle cx="38" cy="76" r="7" fill="#fff"/><circle cx="64" cy="76" r="7" fill="#fff"/><circle cx="39" cy="77" r="4" fill="#0b3a5c"/><circle cx="63" cy="77" r="4" fill="#0b3a5c"/>`;
+  const mouth=mood==="think"?`<circle cx="51" cy="92" r="4.5" fill="#0b3a5c"/>`:mood==="cheer"?`<path d="M37 89q14 16 28 0Z" fill="#0b3a5c"/>`:`<path d="M39 91q12 12 24 0" fill="none" stroke="#0b3a5c" stroke-width="4" stroke-linecap="round"/>`;
+  const extra=mood==="cheer"?`<path d="M10 34l5-2 2-5 2 5 5 2-5 2-2 5-2-5ZM84 26l4-1.5 1.5-4 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4Z" fill="#f59e0b"/>`:"";
+  return `<svg class="float" viewBox="0 0 100 120" role="img" aria-label="Oki si tetes air">${extra}<path d="M50 6C50 6 14 52 14 76a36 36 0 0 0 72 0C86 52 50 6 50 6Z" fill="#38bdf8" stroke="#0b3a5c" stroke-width="4"/><ellipse cx="32" cy="62" rx="6" ry="12" fill="#e0f2fe" transform="rotate(25 32 62)"/><ellipse cx="30" cy="84" rx="4.5" ry="2.5" fill="#fb7185" opacity=".75"/><ellipse cx="70" cy="84" rx="4.5" ry="2.5" fill="#fb7185" opacity=".75"/>${eyes}${mouth}</svg>`;
+}
+const say_=(t,mood="happy")=>`<div class="oki">${okiSvg(mood)}<div class="bubble">${t}</div></div>`;
+const drops=(xs,y,cls="dn")=>xs.map((x,i)=>`<path class="${cls}" style="animation-delay:-${(i*.23).toFixed(2)}s" d="M${x} ${y+(i%3)*15}q-5 8 0 10q5-2 0-10Z" fill="#0284c7"/>`).join("");
+
+function scene(cls,labels,interactive=false){
+  const L=(c,x,y,t)=>labels?`<text class="lay l-${c}" x="${x}" y="${y}" text-anchor="middle">${t}</text>`:"";
+  const hot=(id,x,y,w,h,lbl)=>interactive?`<rect class="hot" data-hot="${id}" x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="transparent" tabindex="0" role="button" aria-label="Ketuk bagian ${lbl}"/>`:"";
+  return `<svg class="scene ${cls}" id="scene" viewBox="0 0 360 270" role="img" aria-label="Gambar siklus hujan">
+    <rect class="skybg" width="360" height="270"/>
+    <path d="M185 170A85 85 0 0 1 345 170" fill="none" stroke="#fda4af" stroke-width="4" opacity=".45"/>
+    <path d="M190 170A80 80 0 0 1 340 170" fill="none" stroke="#fde047" stroke-width="4" opacity=".5"/>
+    <path d="M195 170A75 75 0 0 1 335 170" fill="none" stroke="#86efac" stroke-width="4" opacity=".45"/>
+    <path d="M135 198Q195 142 255 198Z" fill="#77bf86" opacity=".82"/>
+    <g class="lay l-sun"><g class="sunrot" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"><path d="M42 6v10M42 68v10M6 42h10M68 42h10M17 17l7 7M60 60l7 7M17 67l7-7M60 24l7-7"/></g><circle cx="42" cy="42" r="21" fill="#fde047" stroke="#f59e0b" stroke-width="2.5"/></g>
+    <path d="M180 200L270 82L360 200Z" fill="#4c9a6a"/><path d="M249 110l21-28 21 28-12-6-9 9-9-9Z" fill="#fff"/>
+    <path d="M112 190q60-22 130-6t118-8V270H112Z" fill="#5ec468"/><path d="M112 224H360V270H112Z" fill="#b47b4e"/>
+    <path class="lay l-soak" d="M126 250H360V270H126Z" fill="#2e8fd9" opacity=".84"/>
+    <path d="M0 192q30-9 60 0t60 0q10 20 20 78H0Z" fill="#0284c7"/>
+    <path d="M10 208q18-4 36 0t36 0M24 226q16-4 32 0t32 0" fill="none" stroke="#bae6fd" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+    <path d="M272 152C258 175 215 172 210 190S155 196 122 201" fill="none" stroke="#38bdf8" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="235" cy="196" r="3.5" fill="#fb7185"/><circle cx="250" cy="202" r="3.5" fill="#fde047"/><circle cx="282" cy="199" r="3.5" fill="#c084fc"/>
+    <g transform="translate(152,163)"><rect x="0" y="10" width="22" height="16" rx="2" fill="#fef3c7" stroke="#0b3a5c" stroke-width="1.5"/><path d="M-3 11L11 1l14 10Z" fill="#f97316" stroke="#0b3a5c" stroke-width="1.5"/><rect x="8" y="17" width="6" height="9" fill="#0284c7"/></g>
+    <g fill="#15803d">${[[300,196],[327,188],[192,191]].map(([x,y])=>`<rect x="${x-3}" y="${y-3}" width="6" height="13" fill="#78350f"/><path d="M${x} ${y-31}l15 28h-30Z"/>`).join("")}</g>
+    <g class="lay l-evap" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round">${[24,54,84].map((x,i)=>`<path class="up" style="animation-delay:-${(i*.8).toFixed(2)}s" d="M${x} 180q-10-12 0-24t0-24m-7 7l7-9 7 9"/>`).join("")}</g>
+    <g class="lay l-wind" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"><path class="wsh" d="M120 55h54q8 0 8-6t-6-6"/><path class="wsh" style="animation-delay:-.5s" d="M135 72h48q7 0 7 6t-6 6"/></g>
+    <g class="lay l-cloud"><g class="cl"><g fill="#fff"><circle cx="105" cy="68" r="21"/><circle cx="133" cy="55" r="27"/><circle cx="163" cy="68" r="21"/><ellipse cx="134" cy="76" rx="48" ry="15"/></g></g></g>
+    <g class="lay l-rain">${drops([205,222,239,256,273,214,248,264],100,"dn")}</g>
+    <g class="lay l-soak">${drops([222,252,282,312],228,"soakdn")}</g>
+    <path class="lay l-flow fl" d="M272 152C258 175 215 172 210 190S155 196 122 201" fill="none" stroke="#fff" stroke-width="3"/>
+    ${L("evap",62,116,"Penguapan")}${L("cloud",134,27,"Awan")}${L("rain",302,92,"Hujan")}${L("soak",268,263,"Meresap ke tanah")}${L("flow",172,217,"Mengalir")}
+    <text x="40" y="252" text-anchor="middle">Laut</text>
+    ${hot(0,8,98,96,95,"Penguapan di laut")}${hot(1,84,22,108,74,"Awan di langit")}${hot(2,190,62,115,96,"Hujan dari awan")}${hot(3,120,175,230,90,"Air meresap dan mengalir")}
+  </svg>
+  <div class="center"><span class="rain-pill" id="rain-pill" hidden>🌧️ Efek suara hujan aktif</span></div>`;
+}
+
+const icon=(c,p)=>`<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ICONS={
+  materi:icon("#d97706",'<path d="M24 12C18 8 10 8 6 10v28c4-2 12-2 18 2 6-4 14-4 18-2V10c-4-2-12-2-18 2Zm0 0v28" fill="#fef3c7"/>'),
+  tujuan:icon("#059669",'<circle cx="24" cy="24" r="18" fill="#d1fae5"/><circle cx="24" cy="24" r="10" fill="#fff"/><circle cx="24" cy="24" r="3.5" fill="#f59e0b"/>'),
+  kuis:icon("#7c3aed",'<rect x="8" y="6" width="32" height="36" rx="6" fill="#ede9fe"/><path d="M19 19a5 5 0 1 1 7 5c-2 1-2 2-2 4M24 35v.5"/>'),
+  game:icon("#e11d48",'<path d="M16 14h16a10 10 0 0 1 10 10l1 9c0 6-6 7-9 3l-4-5H18l-4 5c-3 4-9 3-9-3l1-9a10 10 0 0 1 10-10Z" fill="#ffe4e6"/><path d="M15 20v8M11 24h8M32 22v.5M36 27v.5"/>'),
+  profil:icon("#0891b2",'<circle cx="24" cy="16" r="9" fill="#cffafe"/><path d="M7 42c2-12 32-12 34 0" fill="#cffafe"/>'),
+  atur:icon("#4f46e5",'<path d="M8 12h32M8 24h32M8 36h32"/><g fill="#facc15"><circle cx="30" cy="12" r="5"/><circle cx="17" cy="24" r="5"/><circle cx="33" cy="36" r="5"/></g>')
+};
+
+const PATH=["apersepsi","kenal","evap","kond","pres","kembali","simulasi","penutup"];
+const STAGE={
+  evap:{t:"1. Evaporasi (Penguapan)",cls:"s-sun s-evap",hot:"Nyalakan matahari ☀️",cls0:"",card:"st-evap",
+    text:["Matahari memanaskan air di laut, sungai, dan danau.","Sebagian air berubah menjadi uap air, lalu naik ke udara.","Uap air sangat halus dan tidak bisa kita lihat."],
+    ex:"Contoh di sekitarmu: baju basah yang dijemur di bawah matahari menjadi kering.",
+    q:"Apa yang membuat air laut menguap?",o:["Panas matahari","Cahaya bulan","Batu di pantai"],why:"Panas matahari membuat air berubah menjadi uap air yang naik ke langit."},
+  kond:{t:"2. Kondensasi (Pengembunan)",cls:"s-sun s-cloud",hot:"Dinginkan uap air ❄️",cls0:"s-sun s-evap",card:"st-kond",
+    text:["Di langit yang tinggi, suhu udaranya lebih dingin.","Uap air mendingin lalu berubah menjadi titik-titik air kecil atau butiran es kecil.","Titik-titik air itu berkumpul bersama membentuk awan."],
+    ex:"Coba bersama orang dewasa: isi gelas dengan air es. Bagian luar gelas menjadi basah karena uap air di udara mengembun.",
+    q:"Awan terbentuk dari kumpulan apa?",o:["Titik-titik air atau es yang sangat kecil","Asap dapur","Kapas yang terbang"],why:"Awan adalah kumpulan titik air atau butiran es yang sangat kecil di langit."},
+  pres:{t:"3. Presipitasi (Hujan Turun)",cls:"s-cloud s-wind s-dark s-rain",hot:"Buat awan makin berat 🌧️",cls0:"s-cloud s-wind",card:"st-pres",
+    text:["Angin membawa awan bergerak ke atas daratan.","Titik-titik air di awan saling bergabung sehingga makin besar dan berat.","Saat terlalu berat, air jatuh ke bumi sebagai hujan. Jatuhnya air dari awan disebut presipitasi."],
+    ex:"Di tempat yang sangat dingin, yang turun dapat berupa salju atau hujan es.",
+    q:"Mengapa air di awan jatuh menjadi hujan?",o:["Titik air makin besar dan berat","Awan sedang mengantuk","Matahari mendorong awan ke bawah"],why:"Titik air bergabung sampai terlalu berat untuk tetap melayang."},
+  kembali:{t:"4. Air Kembali: Meresap dan Mengalir",cls:"s-sun s-rain s-soak s-flow s-cloud s-wind",hot:"Ikuti perjalanan air hujan 💧",cls0:"s-cloud s-wind s-rain",card:"st-kembali",
+    text:["Setelah sampai di bumi, air menempuh dua jalan berbeda secara bersamaan.","Infiltrasi: air meresap ke dalam tanah dan menjadi air tanah.","Aliran permukaan: air mengalir di atas tanah menuju selokan, sungai, danau, lalu kembali ke laut.","Sebagian air menguap lagi sehingga siklus hujan pun berulang."],
+    ex:"Akar pohon membantu tanah menyerap air hujan. Jika tanah tertutup semen, lebih banyak air mengalir di permukaan dan dapat menyebabkan banjir.",
+    q:"Air hujan yang masuk ke dalam tanah disebut …",o:["Infiltrasi","Evaporasi","Kondensasi"],why:"Infiltrasi artinya air hujan meresap ke dalam pori-pori tanah."}
+};
+const TITLE={menu:"Menu Utama",tujuan:"Tujuan Pembelajaran",petunjuk:"Petunjuk",apersepsi:"Ayo Berpikir",kenal:"Mengenal Siklus Hujan",simulasi:"Simulasi",penutup:"Rangkuman",game:"Permainan",kuis:"Kuis",hasil:"Hasil Belajar",profil:"Profil & Referensi",atur:"Pengaturan"};
+
+let page="cover",hist=[],narr="";
+function go(p,back){stopSpeak();if(!back&&p!==page)hist.push(page);if(p==="menu")hist=[];page=p;render();window.scrollTo(0,0)}
+function back(){go(hist.pop()||"menu",true)}
+function el(html){main.innerHTML=`<div class="fade">${html}</div>`}
+function on(sel,fn){main.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b))}
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function feedback(id,ok,msg){const f=$(id);if(!f)return;f.className="fb"+(ok?"":" try");f.innerHTML=(ok?"<b>Benar! 🎉</b> ":"<b>Coba lagi ya.</b> ")+msg;sfx(ok)}
+function ask(box,q,opts,why,hint,after){
+  const right=opts[0];
+  $(box).innerHTML=`<h3>${q}</h3><div class="col">${shuffle(opts).map(o=>`<button class="opt">${o}</button>`).join("")}</div><div class="fb" id="afb" aria-live="polite"></div>`;
+  $(box).querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const ok=b.textContent===right;b.classList.add(ok?"ok":"no");feedback("#afb",ok,ok?why:hint);
+    if(ok){$(box).querySelectorAll(".opt").forEach(x=>x.disabled=true);after&&after()}else b.disabled=true;
+  });
+}
+const listen=`<div class="row" style="margin-top:8px"><button id="say" class="pur">🔊 Dengarkan</button></div><div class="fb" id="audionote" aria-live="polite"></div>`;
+const panggil=()=>set.name.trim()?esc(set.name.trim()):"Sahabat Oki";
+
+const V={
+  cover(){
+    el(`<div class="cover center">
+      <img class="logo" src="${LOGO}" alt="Logo Universitas KH. Abdul Chalim">
+      <div><span class="campus-pill">🎓 Universitas KH. Abdul Chalim</span></div>
+      <h1>Petualangan Siklus Hujan</h1>
+      <p><b>IPAS · Kelas 3 Madrasah Ibtidaiyah</b></p>
+      ${scene("s-sun s-evap s-cloud s-wind s-rain s-flow",false)}
+    </div>
+    ${say_(`Assalamu’alaikum${set.name.trim()?", <b>"+panggil()+"</b>":""}! Aku <b>Oki</b> si tetes air. Yuk, ikuti perjalananku dari laut ke langit, lalu kembali lagi!`)}
+    <div class="card soft">
+      <label for="nama" style="display:block;font-weight:800;margin-bottom:6px">✏️ Tulis nama panggilanmu (boleh dikosongkan):</label>
+      <input type="text" id="nama" maxlength="24" placeholder="Contoh: Aisyah atau Salman" value="${esc(set.name)}">
+    </div>
+    <button class="go" id="start" style="width:100%;font-size:1.12rem;min-height:58px">▶ MULAI BELAJAR</button>
+    <div class="row" style="margin-top:10px"><button id="mus" class="pri">${set.music?"🎵 Lagu Latar: Nyala":"🔇 Lagu Latar: Mati"}</button><button id="say" class="pur">🔊 Dengarkan</button></div>
+    <div class="fb" id="audionote" aria-live="polite"></div>`);
+    narr=`Assalamualaikum ${panggil()}! Aku Oki si tetes air. Yuk, ikuti perjalananku dari laut ke langit, lalu kembali lagi! Tekan tombol Mulai Belajar.`;
+    $("#nama").oninput=e=>{set.name=e.target.value;save()};
+    $("#start").onclick=()=>{unlockAudio();if(set.music)music();go("petunjuk")};
+    $("#mus").onclick=()=>{toggleMusic();render()};
+  },
+
+  petunjuk(){
+    el(`<h2>Cara Bermain & Belajar</h2>
+      <div class="card"><ul>
+        <li><b>🏠 Beranda:</b> kembali ke 6 menu utama warna-warni kapan saja.</li>
+        <li><b>◀ di atas:</b> kembali ke halaman sebelumnya.</li>
+        <li><b>Kembali & Lanjut:</b> berpindah antarhalaman materi.</li>
+        <li><b>🔊 Dengarkan:</b> Oki membacakan teks. Tekan <b>Berhenti</b> untuk diam.</li>
+        <li><b>🎵 Lagu Latar & 🌧️ Efek Hujan:</b> lagu ceria santai dan suara rintik hujan aktif saat belajar.</li>
+        <li><b>Materi, Permainan & Kuis:</b> pilih jawabanmu, dengarkan bunyi tandanya, dan kumpulkan bintang ⭐!</li>
+      </ul></div>${listen}<div class="nav"><button class="go" id="ok">Saya mengerti, ke Beranda ▶</button></div>`);
+    narr="Cara bermain. Tombol Beranda membawamu ke menu utama. Tombol Dengarkan membacakan teks. Di materi, tekan tombol aksi, amati gambarnya, lalu jawab pertanyaan.";
+    on("#ok",()=>go("menu"));
+  },
+
+  menu(){
+    const mCount=done.materi.size,gCount=(done.game1?1:0)+(done.game2?1:0)+(done.game3?1:0);
+    const totalDone=(mCount===PATH.length?1:0)+(gCount===3?1:0)+(done.quiz!==null&&done.quiz>=70?1:0);
+    const pct=Math.round(((mCount/PATH.length)*50)+((gCount/3)*25)+((done.quiz!==null?1:0)*25));
+    const items=[
+      ["materi","Materi",mCount?`${mCount} dari ${PATH.length} halaman ${mCount===PATH.length?"⭐":""}`:"Mulai di sini"],
+      ["tujuan","Tujuan Belajar","5 target belajarmu"],
+      ["game","Permainan",gCount?`${gCount} dari 3 selesai ⭐`:"3 permainan seru"],
+      ["kuis","Kuis",done.quiz===null?"10 soal evaluasi":`Nilai: ${done.quiz} ⭐`],
+      ["profil","Profil & Referensi","Pembuat & sumber"],
+      ["atur","Pengaturan","Musik, hujan & teks"]
+    ];
+    el(`${say_(`Halo <b>${panggil()}</b>! Mau bertualang ke mana hari ini? Pilih satu tombol warna-warni ya!`,totalDone===3?"cheer":"happy")}
+      <div class="card soft"><div class="plabel"><span>🌟 Kemajuan Petualanganmu</span><span>${pct}%</span></div><div class="prog"><i style="width:${pct}%"></i></div></div>
+      <div class="menu">${items.map(([k,t,s])=>`<button data-k="${k}">${ICONS[k]}<span>${t}</span><small>${s}</small></button>`).join("")}</div>
+      <div class="nav"><button id="help" class="pri">❓ Petunjuk</button><button id="cov">🏠 Halaman Pembuka</button></div>`);
+    on(".menu button",b=>go(b.dataset.k==="materi"?"apersepsi":b.dataset.k));
+    on("#help",()=>go("petunjuk"));on("#cov",()=>go("cover"));
+  },
+
+  tujuan(){
+    el(`<div class="card soft"><dl><div><dt>Mata Pelajaran</dt><dd>IPAS (Ilmu Pengetahuan Alam dan Sosial)</dd></div><div><dt>Materi</dt><dd>Mengenal Siklus Hujan</dd></div><div><dt>Jenjang</dt><dd>Kelas 3 Madrasah Ibtidaiyah</dd></div></dl></div>
+      <div class="card st-evap"><h3>🎯 Setelah belajar, aku dapat:</h3><ol>
+        <li>menjelaskan arti siklus hujan dengan bahasaku sendiri;</li><li>menjelaskan proses penguapan, pengembunan, dan hujan;</li>
+        <li>mengurutkan tahapan siklus hujan dengan benar;</li><li>membedakan air yang meresap ke tanah dan air yang mengalir;</li>
+        <li>menyebutkan contoh perbuatan menjaga ketersediaan air.</li>
+      </ol></div>
+      <div class="card st-kembali"><h3>⭐ Tanda aku sudah berhasil</h3><ul>
+        <li>Dapat mengurutkan kartu siklus hujan dengan tepat.</li><li>Dapat mencocokkan kejadian sehari-hari dengan tahapannya.</li>
+        <li>Mendapat nilai kuis <b>70 atau lebih</b>.</li><li>Dapat memilih perbuatan baik untuk menjaga air.</li>
+      </ul></div>${listen}<div class="nav"><button class="go" id="m">Mulai Materi ▶</button></div>`);
+    narr="Tujuan pembelajaran. Setelah belajar, kamu dapat menjelaskan arti siklus hujan, menjelaskan penguapan, pengembunan, dan hujan, mengurutkan tahapan siklus hujan, membedakan air meresap dan mengalir, serta menjaga air.";
+    on("#m",()=>go("apersepsi"));
+  },
+
+  apersepsi(){
+    el(`${say_(`Pernahkah kamu melihat 👕 jemuran basah menjadi kering? Atau 🌧️ jalan yang tergenang air setelah hujan?`,"think")}
+      <div class="card st-evap"><h3>Menurutmu, dari mana air hujan berasal?</h3><p><span class="badge">Tebakan Awal · Tidak Dinilai</span></p>
+      <div class="col" style="margin-top:8px">
+        <button class="opt" data-f="Tebakan yang hebat! Air di bumi memang menguap ke langit. Ayo kita lihat bagaimana uap air berubah menjadi hujan.">🌊 Dari air di bumi yang naik ke langit</button>
+        <button class="opt" data-f="Betul sekali, hujan turun dari awan! Tapi dari mana air di awan datang? Ayo kita selidiki bersama!">☁️ Dari awan</button>
+        <button class="opt" data-f="Tidak apa-apa! Belajar itu memang dimulai dari rasa ingin tahu. Yuk cari tahu bersama Oki!">🤔 Aku belum tahu</button>
+      </div><div class="fb" id="f" aria-live="polite"></div></div>
+      <div class="card soft"><h3>💬 Ayo Ceritakan ke Temanmu</h3><p>Apa yang biasa kamu lakukan saat hujan turun? Menurutmu, ke mana perginya air genangan setelah hujan reda?</p></div>${listen}`);
+    narr="Pernahkah kamu melihat jemuran yang basah menjadi kering? Menurutmu, dari mana air hujan berasal? Pilih tebakanmu.";
+    on(".opt",b=>{main.querySelectorAll(".opt").forEach(x=>x.classList.remove("ok"));b.classList.add("ok");sfx(true);$("#f").innerHTML="<b>Oki:</b> "+b.dataset.f});
+  },
+
+  kenal(){
+    const parts=[["s-evap","☀️ Penguapan","Air di laut menguap naik ke udara karena panas matahari."],["s-cloud","☁️ Awan","Uap air mendingin di langit dan mengembun membentuk awan."],["s-cloud s-wind s-dark s-rain","🌧️ Hujan","Awan terbawa angin, titik air makin berat lalu jatuh sebagai hujan."],["s-cloud s-wind s-rain s-flow s-soak","💧 Air kembali","Air meresap ke dalam tanah dan mengalir ke sungai menuju laut."]];
+    const found=new Set();
+    el(`<div class="card st-kond"><p><b>Siklus hujan</b> adalah perjalanan air yang terjadi <b>berulang-ulang</b>: dari bumi naik ke udara, menjadi awan, turun sebagai hujan, lalu kembali ke bumi.</p><p>Siklus ini disebut juga <b>siklus air</b>.</p></div>
+      <div class="plabel"><span>Ketuk <b>4 bagian gambar</b> atau tombol di bawah ini!</span><span id="kcnt">0 dari 4</span></div>
+      ${scene("s-sun",true,true)}
+      <div class="row" style="margin-top:10px">${parts.map(([c,t,d],idx)=>`<button data-idx="${idx}">${t}</button>`).join("")}</div>
+      <div class="fb" id="f" aria-live="polite"></div>${listen}`);
+    narr="Siklus hujan adalah perjalanan air yang terjadi berulang-ulang. Air naik dari bumi, menjadi awan, turun sebagai hujan, lalu kembali ke bumi. Ketuk empat bagian untuk menemukannya.";
+    const pick=idx=>{
+      const [c,t,d]=parts[idx];c.split(" ").forEach(cl=>$("#scene").classList.add(cl));syncRain();
+      const btn=main.querySelector(`button[data-idx="${idx}"]`);if(btn)btn.classList.add("opt","ok");
+      found.add(idx);$("#kcnt").textContent=`${found.size} dari 4`;
+      $("#f").innerHTML=`<b>${t}:</b> ${d}`+(found.size===4?" <br><b>🎉 Hebat! Semua bagian siklus sudah kamu temukan!</b>":"");
+      sfx(found.size===4?"win":true);if(found.size===4)burstConfetti();
+    };
+    on("button[data-idx]",b=>pick(+b.dataset.idx));
+    main.querySelectorAll("[data-hot]").forEach(r=>{r.onclick=()=>pick(+r.dataset.hot);r.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(+r.dataset.hot)}}});
+  },
+
+  stage(k){
+    const s=STAGE[k];
+    const extraDemo=k==="kembali"?`<div class="card soft"><h3>🌳 Uji Coba Mini: Tanah Berpohon vs Tanah Semen</h3><p>Pilih jenis permukaan tanah saat hujan turun dan lihat ke mana perginya air!</p><div class="row"><button id="t-pohon" class="opt">🌳 Tanah Berpohon</button><button id="t-semen" class="opt">🧱 Halaman Penuh Semen</button></div><div id="t-res" hidden style="margin-top:10px"><div class="plabel"><span>Meresap ke tanah (Infiltrasi)</span><span id="p-soak"></span></div><div class="meter"><i class="m-soak" id="b-soak" style="width:0%"></i></div><div class="plabel"><span>Mengalir di permukaan</span><span id="p-run"></span></div><div class="meter"><i class="m-run" id="b-run" style="width:0%"></i></div><p id="t-note" style="font-weight:700"></p></div></div>`:"";
+    el(`<h2>${s.t}</h2>${scene(s.cls0,true)}<p><b>Coba dulu:</b> tekan tombol ini, lalu amati apa yang berubah pada gambar.</p>
+      <button class="pri opt center" id="act" style="text-align:center">${s.hot}</button>
+      <div id="after" hidden><div class="card ${s.card}">${s.text.map(t=>`<p>${t}</p>`).join("")}<p class="badge">🔎 Contoh Nyata</p><p>${s.ex}</p></div>${extraDemo}${listen}<div class="card ${s.card}" id="cek"></div></div>`);
+    narr=s.text.join(" ")+" "+s.ex;
+    $("#act").onclick=()=>{$("#scene").setAttribute("class","scene "+s.cls);syncRain();$("#after").hidden=false;$("#act").textContent="👀 Amati gambarnya di atas";$("#act").disabled=true;sfx(true);if(set.auto)speak(narr);ask("#cek","Cek paham: "+s.q,s.o,s.why,"Baca lagi penjelasan di atas dan amati gambarnya.")};
+    if(k==="kembali"){
+      const showSoil=(soak,run,msg,id)=>{$("#t-res").hidden=false;$("#p-soak").textContent=soak+"%";$("#b-soak").style.width=soak+"%";$("#p-run").textContent=run+"%";$("#b-run").style.width=run+"%";$("#t-note").textContent=msg;$("#t-pohon").classList.remove("ok");$("#t-semen").classList.remove("no");$(id).classList.add(id==="#t-pohon"?"ok":"no");sfx(id==="#t-pohon")};
+      $("#t-pohon").onclick=()=>showSoil(80,20,"Akar pohon membuat tanah gembur! Air hujan mudah meresap menjadi cadangan air tanah.","#t-pohon");
+      $("#t-semen").onclick=()=>showSoil(10,90,"Semen menutupi tanah! Air sulit meresap sehingga mengalir deras di permukaan dan berisiko banjir.","#t-semen");
+    }
+  },
+
+  simulasi(){
+    const steps=[
+      [0,"☀️ Nyalakan matahari","s-sun","Aku Oki, setetes air di laut. Matahari mulai bersinar hangat.","Apa yang akan terjadi pada Oki?",["Menguap menjadi uap air","Membeku di laut","Menjadi batu"]],
+      [0,"♨️ Panaskan air laut","s-sun s-evap","Oki berubah menjadi uap air dan naik ke langit. Uap asli tidak terlihat; panah putih hanya membantu kita membayangkan.","Di langit yang tinggi udaranya dingin. Apa yang terjadi?",["Uap mengembun","Uap terbakar","Uap hilang selamanya"]],
+      [1,"❄️ Dinginkan uap air","s-sun s-cloud","Oki menjadi titik air yang sangat kecil. Bersama titik lain, Oki membentuk awan!","Apa yang dapat membawa awan ke daratan?",["Angin","Akar pohon","Sungai"]],
+      [1,"🌬️ Tiupkan angin","s-sun s-cloud s-wind","Wuuush! Angin membawa awan bergerak menuju ke atas daratan.","Titik air terus bergabung dan makin berat. Apa yang terjadi?",["Turun hujan","Awan menjadi tanah","Matahari padam"]],
+      [2,"🌧️ Turunkan hujan","s-cloud s-wind s-dark s-rain","Byuuur! Oki jatuh bersama hujan ke daratan!","Setelah sampai di tanah, ke mana air bisa pergi?",["Meresap dan mengalir","Hanya diam selamanya","Terbang kembali ke matahari"]],
+      [3,"💧 Ikuti perjalanan air","s-sun s-cloud s-wind s-rain s-soak s-flow","Sebagian air meresap ke tanah (infiltrasi). Sebagian mengalir lewat sungai kembali ke laut.","Oki sudah kembali ke laut. Jika matahari bersinar lagi, apa yang terjadi?",["Siklus berulang terus","Siklus berhenti total","Air laut habis"]]
+    ];
+    let i=0;const pills=["☀️ 1. Menguap","☁️ 2. Mengembun","🌧️ 3. Hujan","💧 4. Kembali"];
+    el(`<p><b>Kendalikan Oki!</b> Tekan tombol aksi, amati gambar, lalu tebak kejadian berikutnya.</p>
+      <div class="cycle-strip" id="cstrip">${pills.map((p,idx)=>`<div class="cycle-pill" data-p="${idx}">${p}</div>`).join("")}</div>
+      ${scene("",true)}<div class="plabel"><span id="sl">Langkah 1 dari ${steps.length}</span><span id="sp">0%</span></div><div class="prog"><i id="sbar" style="width:0%"></i></div>
+      <div class="bubble" id="story" aria-live="polite" style="margin-top:10px">Tekan tombol di bawah untuk memulai petualangan Oki!</div>
+      <button class="pri" id="act" style="width:100%;margin-top:10px"></button><div class="card" id="cek" hidden></div>${listen}`);
+    narr="Kendalikan Oki. Tekan tombol aksi, amati gambar, lalu tebak kejadian berikutnya.";
+    const updateUI=d=>{$("#act").textContent=i<steps.length?steps[i][1]:"🔁 Ulangi Simulasi";$("#sl").textContent=i<steps.length?`Langkah ${i+1} dari ${steps.length}`:"Simulasi Selesai! 🎉";const pct=Math.round((d/steps.length)*100);$("#sp").textContent=pct+"%";$("#sbar").style.width=pct+"%";main.querySelectorAll(".cycle-pill").forEach(e=>e.classList.toggle("on",i<steps.length&&+e.dataset.p===steps[i][0]))};
+    updateUI(0);
+    $("#act").onclick=()=>{
+      if(i>=steps.length){i=0;$("#scene").setAttribute("class","scene");syncRain();$("#cek").hidden=true;$("#story").textContent="Tekan tombol di bawah untuk memulai petualangan Oki!";updateUI(0);return}
+      stopSpeak();const s=steps[i];$("#scene").setAttribute("class","scene "+s[2]);syncRain();$("#story").textContent=s[3];narr=s[3]+" "+s[4];if(set.auto)speak(narr);
+      main.querySelectorAll(".cycle-pill").forEach(e=>e.classList.toggle("on",+e.dataset.p===s[0]));$("#act").hidden=true;$("#cek").hidden=false;
+      ask("#cek",s[4],s[5],"Sekarang buktikan dengan menekan tombol berikutnya!","Ingat urutan perjalanan air. Pilih jawaban lain.",()=>{i++;updateUI(i);$("#act").hidden=false;if(i===steps.length){$("#story").innerHTML="<b>🎉 Luar biasa, "+panggil()+"!</b> Oki sudah menyelesaikan satu siklus penuh dan siap berulang lagi!";sfx("win");burstConfetti()}});
+    };
+  },
+
+  penutup(){
+    el(`<h2>Rangkuman</h2>${scene("s-sun s-evap s-cloud s-wind s-rain s-soak s-flow",true)}
+      <div class="card st-kond"><ol>
+        <li><b>☀️ Evaporasi:</b> air menguap karena panas matahari.</li>
+        <li><b>☁️ Kondensasi:</b> uap air mendingin menjadi titik air dan membentuk awan.</li>
+        <li><b>🌧️ Presipitasi:</b> air dari awan turun ke bumi, misalnya sebagai hujan.</li>
+        <li><b>💧 Air kembali:</b> meresap ke tanah (infiltrasi) dan mengalir di permukaan.</li>
+      </ol><p>Setelah itu, siklus hujan <b>berulang kembali</b> secara terus-menerus.</p></div>
+      <div class="card st-kembali"><h3>🌱 Aku Penjaga Air</h3><p>Tekan <b>semua</b> perbuatan yang baik menjaga air. Ada 3 perbuatan baik!</p><div class="col">
+        ${shuffle([[1,"🌳 Menanam dan merawat pohon","Akar pohon membantu tanah menyerap air hujan."],[1,"🗑️ Membuang sampah di tempat sampah","Selokan tetap bersih dan tidak tersumbat sampah."],[1,"🚰 Mematikan keran setelah dipakai","Kita menghemat air bersih untuk semua."],[0,"🚮 Membuang sampah ke sungai","Sungai menjadi kotor, bau, dan mudah meluap."],[0,"🚿 Membiarkan keran terus terbuka","Air bersih terbuang sia-sia."]]).map(([g,t,w])=>`<button class="opt eco" data-g="${g}" data-w="${w}">${t}</button>`).join("")}
+      </div><div class="fb" id="f" aria-live="polite"></div></div>
+      ${say_(`Air adalah karunia Allah SWT yang sangat berharga. Ayo kita syukuri dengan menjaganya. Terima kasih sudah bertualang bersama Oki, <b>${panggil()}</b>! 👋`,"cheer")}
+      ${refCard}${listen}
+      <div class="row"><button class="pri" id="g">🎮 Permainan</button><button class="pur" id="q">📝 Kuis</button><button class="go" id="h">🏠 Beranda</button></div>`);
+    narr=`Rangkuman. Evaporasi adalah air menguap karena panas matahari. Kondensasi adalah uap air mendingin membentuk awan. Presipitasi adalah air turun sebagai hujan. Lalu air meresap ke tanah dan mengalir. Ayo kita jaga air. Terima kasih ${panggil()}.`;
+    let n=0;on(".eco",b=>{const ok=b.dataset.g==="1";b.classList.add(ok?"ok":"no");b.disabled=true;if(ok)n++;feedback("#f",ok,b.dataset.w+(n===3?" <br><b>Hebat! Kamu resmi menjadi Penjaga Air! 🌟</b>":""));if(n===3&&ok){sfx("win");burstConfetti()}});
+    on("#g",()=>go("game"));on("#q",()=>go("kuis"));on("#h",()=>go("menu"));
+  },
+
+  game(){
+    el(`${say_(`Pilih permainan seru yang ingin kamu mainkan, <b>${panggil()}</b>!`)}
+      <div class="row"><button id="g1" class="pri">🔢 Susun Siklus${done.game1?" ⭐":""}</button><button id="g2" class="pur">🔍 Detektif Air${done.game2?" ⭐":""}</button><button id="g3" class="go">🌱 Penjaga Air${done.game3?" ⭐":""}</button></div><div id="play"></div>`);
+    const actTab=id=>["#g1","#g2","#g3"].forEach(s=>$(s).style.outline=(s===id?"4px solid var(--sun)":"none"));
+    on("#g1",()=>{actTab("#g1");game1()});on("#g2",()=>{actTab("#g2");game2()});on("#g3",()=>{actTab("#g3");game3()});
+    actTab("#g1");game1();
+  },
+
+  kuis(){quizView()},
+
+  hasil(){
+    if(!Q||!Q.end){go("kuis",true);return}
+    const c=Q.score,nilai=c*10,wrong=[...new Set(Q.wrong)],stars=c>=9?"⭐⭐⭐":c>=7?"⭐⭐":c>=4?"⭐":"🌱";
+    if(c>=7){sfx("win");burstConfetti()}
+    el(`${say_(c===10?`MasyaAllah, sempurna <b>${panggil()}</b>! Kamu hebat sekali!`:c>=7?`Alhamdulillah, nilai kamu sudah berhasil, <b>${panggil()}</b>!`:`Tetap semangat ya <b>${panggil()}</b>! Belajar itu bertahap, ayo baca lagi bagian yang keliru.`,c>=7?"cheer":"think")}
+      <div class="card center soft"><img class="logo" style="width:108px;margin-bottom:6px" src="${LOGO}" alt="Logo Universitas KH. Abdul Chalim"><div><span class="badge">Kartu Hasil Belajar · ${panggil()}</span></div><p style="margin-top:10px">Nilaimu</p><div class="score" id="nilai">${nilai}</div><p id="benar"><b>${c} jawaban benar dari ${QS.length} soal</b></p><p style="font-size:1.8rem;margin:.2em 0" aria-hidden="true">${stars}</p><p>${c===10?"MasyaAllah, luar biasa! Kamu sangat memahami siklus hujan.":c>=7?"Hebat! Kamu sudah berhasil melampaui target 70.":"Ayo pelajari lagi materinya di bawah ini, lalu coba kuisnya lagi!"}</p></div>
+      ${wrong.length?`<div class="card st-evap"><h3>📖 Ayo Pelajari Lagi Bagian Ini</h3><div class="col">${wrong.map(k=>`<button class="opt rv" data-k="${k}">📖 ${STAGE[k]?STAGE[k].t:TITLE[k]}</button>`).join("")}</div></div>`:""}
+      <div class="col"><button class="pri" id="re">🔁 Ulangi Kuis</button><button class="go" id="end">Rangkuman dan Penutup ▶</button><button id="h">🏠 Beranda</button></div>`);
+    on(".rv",b=>go(b.dataset.k));on("#re",()=>{Q=null;go("kuis")});on("#end",()=>go("penutup"));on("#h",()=>go("menu"));
+  },
+
+  profil(){
+    el(`<div class="card center soft"><img class="logo" src="${LOGO}" alt="Logo Universitas KH. Abdul Chalim"><h2>Profil Pengembang</h2></div>
+      <div class="card st-kond"><dl><div><dt>Nama pembuat</dt><dd>Nur Syarifah Siregar</dd></div><div><dt>Program studi</dt><dd>Pendidikan Guru Madrasah Ibtidaiyah (PGMI)</dd></div><div><dt>Semester</dt><dd>3 (tiga)</dd></div><div><dt>Perguruan tinggi</dt><dd>Universitas KH. Abdul Chalim</dd></div></dl></div>
+      <div class="card st-evap"><dl><div><dt>Pengkaji materi</dt><dd>Akhmad Fauzi, M.Pd.</dd></div><div><dt>Pengkaji media</dt><dd>Jaya Roza Azzukhrufi, M.Pd.</dd></div></dl></div>
+      ${refCard}`);
+  },
+
+  atur(){
+    const chk=(k,t)=>`<label class="set"><span>${t}</span><button data-t="${k}" aria-pressed="${set[k]}" class="${set[k]?"go":""}">${set[k]?"Nyala":"Mati"}</button></label>`;
+    el(`<div class="card soft"><label for="nset" style="display:block;font-weight:800;margin-bottom:6px">✏️ Nama panggilan siswa</label><input type="text" id="nset" maxlength="24" placeholder="Tulis namamu" value="${esc(set.name)}"></div>
+      <div class="card st-kond">${chk("music","🎵 Lagu latar ceria & santai")}${chk("rain","🌧️ Efek suara hujan saat penjelasan")}${chk("sfx","🔔 Efek suara jawaban benar/salah")}${chk("auto","🗣️ Narasi otomatis di materi")}${chk("calm","🌿 Mode tenang (animasi diam)")}</div>
+      <div class="card st-evap"><p><b>Ukuran huruf</b></p><div class="row">${[[16,"Kecil"],[18,"Sedang"],[21,"Besar"]].map(([v,t])=>`<button data-s="${v}" class="${set.size===v?"pri":""}">${t}</button>`).join("")}</div><p style="margin-top:14px"><b>Kecepatan narasi</b></p><div class="row">${[[0.7,"Pelan"],[0.9,"Sedang"],[1.1,"Cepat"]].map(([v,t])=>`<button data-r="${v}" class="${set.rate===v?"pur":""}">${t}</button>`).join("")}</div></div>
+      <div class="row"><button id="say" class="pur">🔊 Uji Suara Narasi</button><button id="resetprog" class="warnbtn">🔄 Reset Progres Belajar</button></div><div class="fb" id="audionote" aria-live="polite"></div>
+      <p style="font-size:.85rem">Narasi memakai suara bawaan perangkat. Jika tidak terdengar, periksa volume HP atau tablet. Semua teks selalu dapat dibaca dengan jelas.</p>`);
+    narr=`Halo ${panggil()}, ini adalah suara narasi Petualangan Siklus Hujan.`;
+    $("#nset").oninput=e=>{set.name=e.target.value;save()};
+    on("[data-t]",b=>{const k=b.dataset.t;if(k==="music")toggleMusic();else set[k]=!set[k];save();apply();syncRain();render()});
+    on("[data-s]",b=>{set.size=+b.dataset.s;save();apply();render()});on("[data-r]",b=>{set.rate=+b.dataset.r;save();render()});
+    $("#resetprog").onclick=()=>{done.materi.clear();done.game1=false;done.game2=false;done.game3=false;done.quiz=null;Q=null;saveProg();const n=$("#audionote");n.className="fb";n.textContent="Progres materi, permainan, dan kuis sudah diulang dari awal.";sfx(true)};
+  }
+};
+
+/* ---------- permainan ---------- */
+const ORDER=[["Evaporasi","☀️ Air menguap"],["Kondensasi","☁️ Uap menjadi awan"],["Presipitasi","🌧️ Hujan turun"],["Air kembali","💧 Meresap & mengalir"]];
+function game1(){
+  let slots=[null,null,null,null],locked=[false,false,false,false],tries=0;const cards=shuffle([0,1,2,3]);
+  function draw(msg){
+    $("#play").innerHTML=`<div class="card st-evap"><h3>🔢 Susun Siklus Hujan</h3><p>Mulai dari air yang <b>menguap</b>. Ketuk kartu di bawah sesuai urutan. Ketuk kotak untuk melepas kartu yang salah pasang.</p>
+      <ol class="slots">${slots.map((c,i)=>`<li><button data-sl="${i}" class="${c!==null?"full":""} ${locked[i]?"opt ok":""}" ${c===null||locked[i]?"disabled":""}>${i+1}. ${c===null?"…… (pilih kartu)":ORDER[c][1]+" — <b>"+ORDER[c][0]+"</b>"+(locked[i]?" ✓":"")}</button></li>`).join("")}</ol>
+      <p style="margin-top:12px"><b>Kartu tersedia:</b></p><div class="row">${cards.filter(c=>!slots.includes(c)).map(c=>`<button data-cd="${c}">${ORDER[c][1]}<br><small>${ORDER[c][0]}</small></button>`).join("")||"<p class='badge'>Semua kartu sudah dipasang! Tekan Periksa.</p>"}</div>
+      <div class="row" style="margin-top:12px"><button class="go" id="chk" ${slots.includes(null)||locked.every(Boolean)?"disabled":""}>✔ Periksa Urutan</button><button id="rst">🔁 Ulangi</button></div><div class="fb" id="gfb" aria-live="polite"></div></div>`;
+    if(msg)feedback("#gfb",msg[0],msg[1]);
+    on("[data-cd]",b=>{const idx=slots.indexOf(null);if(idx>=0){slots[idx]=+b.dataset.cd;draw()}});
+    on("[data-sl]",b=>{slots[+b.dataset.sl]=null;draw()});on("#rst",game1);
+    on("#chk",()=>{tries++;slots.forEach((c,i)=>{if(c===i)locked[i]=true;else slots[i]=null});
+      if(locked.every(Boolean)){done.game1=true;saveProg();draw([true,`Urutanmu tepat setelah ${tries} kali periksa! Setelah air kembali ke bumi, ia akan menguap lagi.`]);sfx("win");burstConfetti()}
+      else{const n=locked.indexOf(false),hints=["Apa yang dilakukan panas matahari pada air laut?","Apa yang terjadi saat uap air naik dan menjadi dingin?","Apa yang jatuh ketika awan sudah terlalu berat?","Ke mana air pergi setelah sampai di tanah?"];draw([false,`Kotak bertanda ✓ sudah tepat. Petunjuk kotak ${n+1}: ${hints[n]}`])}
+    });
+  }
+  draw();
+}
+
+const CASES=[["👕 Baju basah yang dijemur menjadi kering.","Evaporasi","Air di baju menguap menjadi uap air karena panas matahari."],["🥤 Bagian luar gelas berisi es menjadi basah.","Kondensasi","Uap air di udara menyentuh gelas dingin lalu mengembun."],["☔ Gerimis dan hujan turun dari awan gelap.","Presipitasi","Air jatuh dari awan karena titik air sudah berat."],["🌱 Air hujan di kebun masuk ke dalam tanah.","Infiltrasi","Air meresap ke dalam tanah melalui celah tanah dan akar."],["🛣️ Air hujan bergerak di selokan menuju sungai.","Aliran permukaan","Air mengalir di atas permukaan tanah menuju tempat rendah."],["🌞 Lantai halaman yang basah mengering saat terik.","Evaporasi","Air di permukaan lantai menguap ke udara."]];
+function game2(){
+  const list=shuffle(CASES);let i=0,first=0,streak=0;
+  function draw(){
+    if(i>=list.length){done.game2=true;saveProg();sfx("win");burstConfetti();$("#play").innerHTML=`<div class="card center st-kond"><h3>Kasus Selesai! 🕵️</h3><p><b>${first} dari ${list.length}</b> kasus terjawab benar pada percobaan pertama.</p><button class="pur" id="ag">🔁 Main Lagi</button></div>`;on("#ag",game2);return}
+    const [c,a,w]=list[i];let miss=false;
+    $("#play").innerHTML=`<div class="card st-kond"><div class="plabel"><span>🔍 Detektif Air · Kasus ${i+1}/${list.length}</span><span>🔥 Beruntun: ${streak}</span></div><div class="prog"><i style="width:${(i/list.length)*100}%"></i></div><p style="font-size:1.15rem;margin-top:12px"><b>${c}</b></p><p>Tahapan apakah kejadian ini?</p><div class="row">${["Evaporasi","Kondensasi","Presipitasi","Infiltrasi","Aliran permukaan"].map(o=>`<button class="opt c">${o}</button>`).join("")}</div><div class="fb" id="gfb" aria-live="polite"></div><button class="go" id="nx" hidden style="width:100%;margin-top:10px">Kasus Berikutnya ▶</button></div>`;
+    on(".c",b=>{const ok=b.textContent===a;b.classList.add(ok?"ok":"no");b.disabled=true;feedback("#gfb",ok,ok?w:"Perhatikan ke mana airnya pergi: naik ke udara, menjadi titik air, jatuh, masuk tanah, atau mengalir?");if(ok){if(!miss){first++;streak++}else streak=0;main.querySelectorAll(".c").forEach(x=>x.disabled=true);$("#nx").hidden=false}else{miss=true;streak=0}});
+    on("#nx",()=>{i++;draw()});
+  }
+  draw();
+}
+
+const GUARD_CASES=[["Halaman rumah masih kosong dan gersang.",["🌳 Menanam pohon dan bunga","🧱 Menutup semua tanah dengan semen"],"Akar pohon membantu air hujan meresap ke tanah."],["Keran air di tempat wudu masih menetes deras.",["🚰 Menutup keran dengan rapat","🚿 Membiarkannya saja"],"Menutup keran menghemat persediaan air bersih."],["Selokan di depan rumah penuh daun dan plastik.",["🗑️ Membersihkan dan membuang sampah ke tempatnya","🚮 Menambah sampah ke selokan"],"Selokan bersih membuat air mengalir lancar dan mencegah banjir."],["Ibu punya air bekas mencuci beras yang masih jernih.",["🌻 Menyiram tanaman di pot","🌊 Membuangnya ke jalan raya"],"Memanfaatkan air cucian beras untuk tanaman menghemat air bersih."],["Air hujan turun deras di halaman sekolah.",["💧 Membuat lubang resapan biopori","🚯 Menutup lubang saluran air"],"Lubang resapan membantu air hujan masuk menjadi air tanah."]];
+function game3(){
+  const list=shuffle(GUARD_CASES);let i=0,trees=0;
+  function draw(){
+    if(i>=list.length){done.game3=true;saveProg();sfx("win");burstConfetti();$("#play").innerHTML=`<div class="card center st-kembali"><h3>Desa Terjaga & Hijau! 🌱</h3><p style="font-size:2rem;margin:.2em 0" aria-hidden="true">${"🌳".repeat(Math.max(1,trees))}</p><p>Kamu berhasil memilih tindakan penjaga air pada <b>${trees} dari ${list.length}</b> situasi.</p><button class="go" id="ag">🔁 Main Lagi</button></div>`;on("#ag",game3);return}
+    const [sit,opts,why]=list[i],right=opts[0];let miss=false;
+    $("#play").innerHTML=`<div class="card st-kembali"><div class="plabel"><span>🌱 Penjaga Air · Situasi ${i+1}/${list.length}</span><span>🌳 Pohon Desa: ${trees}</span></div><div class="prog"><i style="width:${(i/list.length)*100}%"></i></div><p style="font-size:1.12rem;margin-top:12px"><b>${sit}</b></p><p>Tindakan mana yang menjaga air dan lingkungan?</p><div class="col">${shuffle(opts).map(o=>`<button class="opt g">${o}</button>`).join("")}</div><div class="fb" id="gfb" aria-live="polite"></div><button class="go" id="nx" hidden style="width:100%;margin-top:10px">Situasi Berikutnya ▶</button></div>`;
+    on(".g",b=>{const ok=b.textContent===right;b.classList.add(ok?"ok":"no");b.disabled=true;feedback("#gfb",ok,ok?why:"Coba pikirkan dampak perbuatan ini bagi air bersih dan tanah.");if(ok){if(!miss)trees++;main.querySelectorAll(".g").forEach(x=>x.disabled=true);$("#nx").hidden=false}else miss=true});
+    on("#nx",()=>{i++;draw()});
+  }
+  draw();
+}
+
+/* ---------- kuis ---------- */
+const QS=[
+  ["kenal","Apa arti siklus hujan?",["Perjalanan air yang terjadi berulang-ulang","Hujan yang turun satu kali saja","Air yang diam di dalam gelas","Angin yang bertiup kencang"],"Air bergerak dari bumi ke udara, lalu kembali ke bumi secara berulang-ulang."],
+  ["evap","Proses air berubah menjadi uap air disebut …",["Evaporasi","Kondensasi","Infiltrasi","Presipitasi"],"Evaporasi artinya penguapan."],
+  ["evap","Apa yang paling berperan memanaskan air laut hingga menguap?",["Matahari","Bulan","Bintang","Batu karang"],"Panas matahari memanaskan air di bumi sehingga menguap."],
+  ["kond","Uap air menjadi dingin, lalu berubah menjadi titik-titik air. Proses ini disebut …",["Kondensasi","Evaporasi","Infiltrasi","Aliran permukaan"],"Kondensasi artinya pengembunan."],
+  ["kond","Kumpulan titik air atau butiran es yang sangat kecil di langit membentuk …",["Awan","Sungai","Laut","Pelangi"],"Titik air dan butiran es kecil berkumpul di langit menjadi awan."],
+  ["pres","Turunnya air hujan dari awan disebut …",["Presipitasi","Evaporasi","Kondensasi","Infiltrasi"],"Presipitasi adalah jatuhnya air dari awan, misalnya hujan."],
+  ["kenal","Urutan siklus hujan yang benar adalah …",["Penguapan, pengembunan, hujan","Hujan, pengembunan, penguapan","Pengembunan, penguapan, hujan","Penguapan, hujan, pengembunan"],"Air menguap, lalu mengembun menjadi awan, lalu turun sebagai hujan."],
+  ["kembali","Setelah hujan, air di kebun meresap ke dalam tanah. Ini disebut …",["Infiltrasi","Evaporasi","Presipitasi","Kondensasi"],"Infiltrasi artinya peresapan air ke dalam tanah."],
+  ["kembali","Air hujan yang tidak meresap ke tanah dapat …",["Mengalir di permukaan menuju sungai","Berubah menjadi batu","Hilang selamanya","Terbang ke matahari"],"Air mengalir di permukaan tanah menuju tempat yang lebih rendah."],
+  ["penutup","Perbuatan yang membantu air hujan meresap ke tanah adalah …",["Menanam dan merawat pohon","Menutup semua halaman dengan semen","Menebang pohon sembarangan","Membuang sampah ke selokan"],"Akar pohon membantu tanah gembur dan menyerap air hujan."]
+];
+let Q=null;
+function quizView(){
+  if(!Q||Q.end)Q={i:-1,score:0,wrong:[],end:false,order:[],picked:null};
+  if(Q.i<0){el(`${say_(`Ada <b>10 soal</b>, <b>${panggil()}</b>. Setiap jawaban benar bernilai <b>10</b>. Baca pelan-pelan ya. Kamu hanya bisa memilih satu kali tiap soal.`)}<button class="go" id="st" style="width:100%">▶ Mulai Kuis</button>${listen}`);narr="Ada sepuluh soal. Setiap jawaban benar bernilai sepuluh. Baca pelan-pelan ya. Tekan tombol Mulai Kuis.";on("#st",()=>{Q.i=0;next()});return}
+  const [k,q,o,why]=QS[Q.i];
+  el(`<div class="plabel"><span>Soal ${Q.i+1} dari ${QS.length}</span><span>Benar: <b id="sc">${Q.score}</b></span></div><div class="prog"><i style="width:${(Q.i+1)*10}%"></i></div>
+    <div class="card st-kond"><h3 id="qt">${q}</h3><div class="col">${Q.order.map((j,n)=>`<button class="opt a" data-j="${j}">${"ABCD"[n]}. ${o[j]}</button>`).join("")}</div><div class="fb" id="qfb" aria-live="polite"></div></div>${listen}
+    <div class="nav"><button class="pri" id="nx" hidden>${Q.i===QS.length-1?"Lihat Hasil ▶":"Soal Berikutnya ▶"}</button></div>`);
+  narr=q+" "+Q.order.map((j,n)=>"ABCD"[n]+". "+o[j]).join(". ");
+  const show=()=>{const ok=Q.picked===0;main.querySelectorAll(".a").forEach(b=>{b.disabled=true;if(+b.dataset.j===0)b.classList.add("ok");else if(+b.dataset.j===Q.picked)b.classList.add("no")});const f=$("#qfb");f.className="fb"+(ok?"":" try");f.innerHTML=(ok?"<b>Benar! 🎉</b> ":"<b>Belum tepat.</b> Jawaban benar: <b>"+o[0]+"</b>. ")+why;$("#sc").textContent=Q.score;$("#nx").hidden=false};
+  on(".a",b=>{if(Q.picked!==null)return;Q.picked=+b.dataset.j;if(Q.picked===0)Q.score++;else Q.wrong.push(k);sfx(Q.picked===0);stopSpeak();show();$("#nx").scrollIntoView({block:"nearest"})});
+  if(Q.picked!==null)show();
+  on("#nx",()=>{if(Q.i===QS.length-1){Q.end=true;done.quiz=Q.score*10;saveProg();go("hasil")}else{Q.i++;next()}});
+}
+function next(){stopSpeak();Q.order=shuffle([0,1,2,3]);Q.picked=null;quizView();wire();window.scrollTo(0,0)}
+
+/* ---------- kerangka navigasi ---------- */
+function toggleMusic(){set.music=!set.music;save();music()}
+function apply(){document.documentElement.style.setProperty("--fs",set.size+"px");$("#app").classList.toggle("calm",set.calm)}
+function wire(){const s=$("#say");if(s)s.onclick=()=>speaking?stopSpeak():speak(narr);syncSpeak()}
+function bar(){
+  const b=$("#bar");b.hidden=page==="cover";const t=STAGE[page]?"Materi":TITLE[page]||"",o=page==="menu"?"off":"";
+  b.innerHTML=`<button id="bk" class="${o}" aria-label="Kembali">◀</button><span><img src="${LOGO}" alt="Logo Universitas KH. Abdul Chalim">${t}</span><button id="bm" aria-label="${set.music?"Matikan lagu latar":"Nyalakan lagu latar"}">${set.music?"🎵":"🔇"}</button><button id="bh" class="${o}" aria-label="Beranda">🏠<br>Beranda</button>`;
+  $("#bk").onclick=back;$("#bh").onclick=()=>go("menu");$("#bm").onclick=()=>{toggleMusic();bar();if(page==="atur")render()};
+}
+function render(){
+  narr="";if(STAGE[page])V.stage(page);else V[page]();
+  const i=PATH.indexOf(page);
+  if(i>=0){
+    done.materi.add(page);saveProg();
+    main.insertAdjacentHTML("afterbegin",`<div class="plabel"><span>Petualangan Materi</span><span>Halaman ${i+1} dari ${PATH.length}</span></div><div class="prog" role="progressbar" aria-valuemin="1" aria-valuemax="${PATH.length}" aria-valuenow="${i+1}"><i style="width:${(i+1)/PATH.length*100}%"></i></div>`);
+    main.insertAdjacentHTML("beforeend",`<div class="nav"><button id="prev">◀ Kembali</button><button class="pri" id="next">${i===PATH.length-1?"Selesai ✓":"Lanjut ▶"}</button></div>`);
+    $("#prev").onclick=()=>go(i?PATH[i-1]:"menu",true);$("#next").onclick=()=>go(i+1<PATH.length?PATH[i+1]:"menu");
+  }
+  bar();wire();syncRain();
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden){stopSpeak();stopRain()}else syncRain()});
+window.addEventListener("pagehide",()=>{stopSpeak();stopRain()});
+apply();render();
+</script>
+</body>
+</html>
